@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <nav class="navbar">
+        <div class="navbar-brand">YouTube Analytics - Admin</div>
+        <div class="navbar-menu">
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('admin_dashboard') }}">Admin Overview</a>
+            <a href="{{ url_for('admin_users') }}">Users</a>
+            <a href="{{ url_for('replit_auth.logout') }}">Logout</a>
+        </div>
+    </nav>
+    
+    <div class="main-content">
+        <h2>Admin Dashboard</h2>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value">{{ users|length }}</div>
+                <div class="stat-label">Total Users</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">{{ total_searches }}</div>
+                <div class="stat-label">Total Searches</div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,192 @@
+/* Global Styles */
+body.custom-theme {
+    background-color: #0a0a0a; /* Rich dark background */
+    color: #f5f5f5; /* Light text for contrast */
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* Container for Flex Layout */
+.container {
+    display: flex;
+    height: 100vh;
+    overflow-x: hidden; /* Hide horizontal scroll */
+}
+
+/* Wrapper for full page */
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Header and Footer Styling */
+header, footer {
+    background: linear-gradient(135deg, #9c27b0, #6200ea); /* Gradient from purple shades */
+    padding: 20px;
+    color: #ffffff;
+    text-align: center;
+    font-size: 1.1rem;
+    border-bottom: 4px solid #3700B3; /* Subtle accent border */
+}
+
+/* Sidebar Styling */
+.sidebar {
+    background: linear-gradient(180deg, #9c27b0, #6200ea); /* Purple gradient */
+    flex: 0 0 250px;
+    padding-top: 30px;
+    overflow-y: auto;
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.4);
+    border-radius: 0 10px 10px 0;
+}
+
+/* Sidebar Links Styling */
+.sidebar ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar ul li {
+    padding: 15px 25px;
+    text-align: left;
+    transition: background 0.3s ease, transform 0.3s ease;
+    cursor: pointer;
+}
+
+.sidebar ul li a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: 500;
+    display: block;
+}
+
+.sidebar ul li:hover {
+    background-color: #3700B3; /* Darker purple on hover */
+    transform: translateX(10px);
+}
+
+.sidebar ul li a:hover {
+    color: #ffffff;
+}
+
+/* Content Area Styling */
+#content {
+    flex: 1;
+    padding: 20px;
+    background: #121212; /* Dark gray for content */
+    color: #E0E0E0;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* Footer Styles */
+#footer {
+    margin-top: auto;
+    padding: 20px 30px;
+    background: linear-gradient(135deg, #9c27b0, #6200ea);
+    color: #ffffff;
+    text-align: center;
+    font-size: 1.1rem;
+    border-top: 4px solid #3700B3;
+}
+
+/* Table Styling */
+#search-results-table {
+    width: 100%;
+    border-collapse: collapse;
+    color: #ffffff;
+    background-color: #212121;
+    border-radius: 8px;
+}
+
+#search-results-table th,
+#search-results-table td {
+    padding: 12px;
+    border-bottom: 1px solid #333;
+    font-size: 14px;
+    text-align: left;
+}
+
+#search-results-table th {
+    background: linear-gradient(135deg, #3700B3, #6200ea); /* Gradient header */
+    color: #ffffff;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: background-color 0.3s ease;
+}
+
+#search-results-table th:hover {
+    background: linear-gradient(135deg, #9c27b0, #6200ea); /* Hover gradient for header */
+}
+
+#search-results-table tbody tr:nth-child(even) {
+    background-color: #333;
+}
+
+#search-results-table tbody tr:nth-child(odd) {
+    background-color: #444;
+}
+
+#search-results-table tbody tr:hover {
+    background-color: #616161;
+}
+
+/* Button Styling */
+button {
+    background: linear-gradient(135deg, #9c27b0, #6200ea); /* Gradient button */
+    color: #ffffff;
+    padding: 15px 30px;
+    font-size: 16px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease, transform 0.3s ease;
+}
+
+button:hover {
+    background: linear-gradient(135deg, #3700B3, #9c27b0); /* Gradient effect on hover */
+    transform: scale(1.05); /* Slight scale effect */
+}
+
+button:focus {
+    outline: none;
+    box-shadow: 0 0 15px rgba(98, 0, 234, 0.6); /* Purple glow on focus */
+}
+
+/* Loading Overlay Styles */
+#loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#loading-container {
+    text-align: center;
+    color: #ffffff;
+}
+
+/* Gradient Shadow Effect for Body */
+body.custom-theme::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(0, 0, 0, 0.8), transparent);
+    pointer-events: none;
+    z-index: -1;
+}

@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Settings - YouTube Analytics{% endblock %}
+
+{% block content %}
+<div class="app-layout">
+    <div class="sidebar">
+        <div class="sidebar-header">YouTube Analytics</div>
+        <nav class="sidebar-nav">
+            <a href="{{ url_for('dashboard') }}">🏠 Dashboard</a>
+            <a href="{{ url_for('search') }}">🔍 Search</a>
+            <a href="{{ url_for('settings') }}" class="active">⚙️ Settings</a>
+        </nav>
+        <div class="sidebar-footer">
+            <a href="{{ url_for('replit_auth.logout') }}" style="color: var(--text-muted);">Logout</a>
+        </div>
+    </div>
+
+    <div class="main-area">
+        <div class="top-bar">
+            <div class="page-title">Settings</div>
+        </div>
+
+        <div class="content-area">
+            <div class="card">
+                <h2>API Configuration</h2>
+                
+                {% if success %}
+                <div class="alert alert-success">{{ success }}</div>
+                {% endif %}
+                
+                <form method="POST">
+                    <div class="form-group">
+                        <label for="youtube_api_key">YouTube API Key</label>
+                        <input type="text" id="youtube_api_key" name="youtube_api_key" class="form-input" 
+                               value="{{ user.youtube_api_key or '' }}" placeholder="Enter your YouTube Data API v3 key">
+                        <p style="margin-top:0.5rem;color:var(--text-muted);font-size:0.9rem;">
+                            Get your API key from <a href="https://console.cloud.google.com/" target="_blank" style="color: var(--accent-primary);">Google Cloud Console</a>
+                        </p>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Save Settings</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2>Subscription</h2>
+                <p style="color: var(--text-secondary); margin-bottom: 1rem;">Current Status: <strong style="color: var(--accent-primary);">{{ user.subscription_status|title }}</strong></p>
+                <a href="{{ url_for('pricing') }}" class="btn btn-primary">Upgrade to Pro - $9/month</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

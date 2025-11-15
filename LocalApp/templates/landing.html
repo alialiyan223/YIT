@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+
+{% block title %}YouTube Analytics - AI-Powered YouTube Research Platform{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <nav class="hero-nav">
+        <div class="logo">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
+            </svg>
+            YT Insights Pro
+        </div>
+        <div class="hero-nav-links">
+            <a href="#features">Features</a>
+            <a href="{{ url_for('pricing') }}">Pricing</a>
+            <a href="#testimonials">Testimonials</a>
+            <a href="{{ url_for('replit_auth.login') }}" class="btn btn-primary">Get Started</a>
+        </div>
+    </nav>
+
+    <div class="hero-content">
+        <h1>Unlock YouTube Insights<br>with AI Power</h1>
+        <p class="hero-description">The modern SaaS platform trusted by creators, marketers, and agencies worldwide to discover, analyze, and grow their YouTube presence.</p>
+        
+        <div class="hero-buttons">
+            <a href="{{ url_for('replit_auth.login') }}" class="btn btn-primary">Get Started Free</a>
+            <a href="{{ url_for('pricing') }}" class="btn btn-secondary">View Pricing</a>
+        </div>
+
+        <p style="opacity: 0.8;">⭐⭐⭐⭐⭐ Rated 4.9/5 by 40,000+ users</p>
+    </div>
+</div>
+
+<div class="social-proof">
+    <h3>Trusted by teams at</h3>
+    <div class="logo-slider">
+        <div class="logo-track">
+            <div class="logo-item">Google</div>
+            <div class="logo-item">Netflix</div>
+            <div class="logo-item">Anthropic</div>
+            <div class="logo-item">Coinbase</div>
+            <div class="logo-item">Meta</div>
+            <div class="logo-item">Amazon</div>
+            <div class="logo-item">Apple</div>
+            <div class="logo-item">Microsoft</div>
+            <div class="logo-item">Google</div>
+            <div class="logo-item">Netflix</div>
+            <div class="logo-item">Anthropic</div>
+            <div class="logo-item">Coinbase</div>
+            <div class="logo-item">Meta</div>
+            <div class="logo-item">Amazon</div>
+            <div class="logo-item">Apple</div>
+            <div class="logo-item">Microsoft</div>
+        </div>
+    </div>
+</div>
+
+<div class="testimonials" id="testimonials">
+    <h2>Loved by 40 million app creators</h2>
+    <div class="testimonials-grid">
+        <div class="testimonial-card">
+            <p class="testimonial-text">"This tool completely changed how we discover content opportunities. The AI insights are incredible and save us hours every day."</p>
+            <div class="testimonial-author">
+                <div class="author-avatar">SM</div>
+                <div class="author-info">
+                    <h4>Sarah Miller</h4>
+                    <p>Content Manager at TechStart</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="testimonial-card">
+            <p class="testimonial-text">"Best YouTube analytics platform I've used. The search capabilities are powerful and the interface is beautiful. Highly recommend!"</p>
+            <div class="testimonial-author">
+                <div class="author-avatar">JD</div>
+                <div class="author-info">
+                    <h4>James Davis</h4>
+                    <p>Growth Lead at MediaCo</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="testimonial-card">
+            <p class="testimonial-text">"We've 10x'd our content research speed. The AI chatbot answers questions instantly and helps us find trending videos in seconds."</p>
+            <div class="testimonial-author">
+                <div class="author-avatar">ER</div>
+                <div class="author-info">
+                    <h4>Emma Rodriguez</h4>
+                    <p>Creator & Influencer</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="testimonial-card">
+            <p class="testimonial-text">"Clean, modern interface with powerful features. The admin panel makes managing our team a breeze. Worth every penny!"</p>
+            <div class="testimonial-author">
+                <div class="author-avatar">MK</div>
+                <div class="author-info">
+                    <h4>Michael Kim</h4>
+                    <p>Marketing Director at BrandLab</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="testimonial-card">
+            <p class="testimonial-text">"Finally, a YouTube tool that's as modern as our workflow. Love the dark theme and how fast everything loads."</p>
+            <div class="testimonial-author">
+                <div class="author-avatar">LP</div>
+                <div class="author-info">
+                    <h4>Lisa Park</h4>
+                    <p>Agency Owner at CreativeFlow</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="testimonial-card">
+            <p class="testimonial-text">"The search accuracy is phenomenal. We're finding high-quality content ideas we never would have discovered manually."</p>
+            <div class="testimonial-author">
+                <div class="author-avatar">TW</div>
+                <div class="author-info">
+                    <h4>Tom Williams</h4>
+                    <p>YouTube Strategist</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="footer">
+    <div class="footer-content">
+        <div class="footer-section">
+            <h4>Product</h4>
+            <a href="{{ url_for('pricing') }}">Pricing</a>
+            <a href="#features">Features</a>
+            <a href="{{ url_for('replit_auth.login') }}">Sign Up</a>
+        </div>
+        <div class="footer-section">
+            <h4>Company</h4>
+            <a href="#about">About Us</a>
+            <a href="#careers">Careers</a>
+            <a href="#contact">Contact</a>
+        </div>
+        <div class="footer-section">
+            <h4>Legal</h4>
+            <a href="{{ url_for('terms') }}">Terms of Service</a>
+            <a href="{{ url_for('privacy') }}">Privacy Policy</a>
+            <a href="#security">Security</a>
+        </div>
+        <div class="footer-section">
+            <h4>Connect</h4>
+            <div class="social-links">
+                <a href="#" class="social-link">𝕏</a>
+                <a href="#" class="social-link">in</a>
+                <a href="#" class="social-link">⟲</a>
+                <a href="#" class="social-link">YT</a>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2025 YouTube Analytics Inc. Founded by Alex Chen. All rights reserved.</p>
+    </div>
+</div>
+{% endblock %}

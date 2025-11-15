@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block title %}Pricing - YouTube Analytics{% endblock %}
+
+{% block content %}
+<div class="pricing-section">
+    <div class="pricing-header">
+        <h1>Simple, transparent pricing</h1>
+        <p>Choose the plan that's right for you</p>
+    </div>
+
+    <div class="pricing-grid">
+        <div class="pricing-card">
+            <div class="plan-name">Free</div>
+            <div class="plan-price">$0<span>/month</span></div>
+            <p class="plan-description">Perfect for getting started</p>
+            <ul class="plan-features">
+                <li>10 searches per month</li>
+                <li>Basic YouTube insights</li>
+                <li>Email support</li>
+                <li>1 user</li>
+            </ul>
+            <a href="{{ url_for('replit_auth.login') }}" class="btn btn-secondary" style="width:100%">Get Started</a>
+        </div>
+
+        <div class="pricing-card featured">
+            <div class="plan-name">Pro</div>
+            <div class="plan-price">$9<span>/month</span></div>
+            <p class="plan-description">Most popular for growing creators</p>
+            <ul class="plan-features">
+                <li>Unlimited searches</li>
+                <li>AI-powered insights</li>
+                <li>AI chatbot support</li>
+                <li>Export to CSV/Excel</li>
+                <li>Priority support</li>
+                <li>Up to 5 users</li>
+            </ul>
+            <a href="{{ url_for('replit_auth.login') }}" class="btn btn-primary" style="width:100%">Start Free Trial</a>
+        </div>
+
+        <div class="pricing-card">
+            <div class="plan-name">Enterprise</div>
+            <div class="plan-price">$49<span>/month</span></div>
+            <p class="plan-description">For teams and agencies</p>
+            <ul class="plan-features">
+                <li>Everything in Pro</li>
+                <li>Advanced analytics</li>
+                <li>Team collaboration</li>
+                <li>API access</li>
+                <li>Dedicated account manager</li>
+                <li>Unlimited users</li>
+                <li>Custom integrations</li>
+            </ul>
+            <a href="{{ url_for('replit_auth.login') }}" class="btn btn-secondary" style="width:100%">Contact Sales</a>
+        </div>
+    </div>
+</div>
+
+<div class="footer">
+    <div class="footer-content">
+        <div class="footer-section">
+            <h4>Product</h4>
+            <a href="{{ url_for('pricing') }}">Pricing</a>
+            <a href="/#features">Features</a>
+            <a href="{{ url_for('replit_auth.login') }}">Sign Up</a>
+        </div>
+        <div class="footer-section">
+            <h4>Company</h4>
+            <a href="#about">About Us</a>
+            <a href="#careers">Careers</a>
+            <a href="#contact">Contact</a>
+        </div>
+        <div class="footer-section">
+            <h4>Legal</h4>
+            <a href="{{ url_for('terms') }}">Terms of Service</a>
+            <a href="{{ url_for('privacy') }}">Privacy Policy</a>
+            <a href="#security">Security</a>
+        </div>
+        <div class="footer-section">
+            <h4>Connect</h4>
+            <div class="social-links">
+                <a href="#" class="social-link">𝕏</a>
+                <a href="#" class="social-link">in</a>
+                <a href="#" class="social-link">⟲</a>
+                <a href="#" class="social-link">YT</a>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2025 YouTube Analytics Inc. Founded by Alex Chen. All rights reserved.</p>
+    </div>
+</div>
+{% endblock %}

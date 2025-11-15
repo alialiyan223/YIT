@@ -1,0 +1,7 @@
+#yt-insights-extract-btn {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif !important;
+}
+
+#yt-insights-extract-btn:active {
+    transform: scale(0.95) !important;
+}

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Users - Admin{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <nav class="navbar">
+        <div class="navbar-brand">YouTube Analytics - Admin</div>
+        <div class="navbar-menu">
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('admin_dashboard') }}">Admin Overview</a>
+            <a href="{{ url_for('admin_users') }}">Users</a>
+            <a href="{{ url_for('replit_auth.logout') }}">Logout</a>
+        </div>
+    </nav>
+    
+    <div class="main-content">
+        <div class="card">
+            <h2>User Management</h2>
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Email</th>
+                        <th>Name</th>
+                        <th>Status</th>
+                        <th>Admin</th>
+                        <th>Joined</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for u in users %}
+                    <tr>
+                        <td>{{ u.email or 'N/A' }}</td>
+                        <td>{{ u.first_name or '' }} {{ u.last_name or '' }}</td>
+                        <td><span class="badge badge-active">{{ u.subscription_status }}</span></td>
+                        <td>{% if u.is_admin %}<span class="badge badge-admin">Admin</span>{% endif %}</td>
+                        <td>{{ u.created_at.strftime('%Y-%m-%d') }}</td>
+                        <td>
+                            <form method="POST" action="{{ url_for('toggle_admin', user_id=u.id) }}" style="display:inline;">
+                                <button type="submit" class="btn btn-primary">Toggle Admin</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

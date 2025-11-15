@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head><title>Create Icons</title></head>
+<body>
+<canvas id="c16" width="16" height="16"></canvas>
+<canvas id="c48" width="48" height="48"></canvas>
+<canvas id="c128" width="128" height="128"></canvas>
+<script>
+['16','48','128'].forEach(size => {
+  const canvas = document.getElementById('c'+size);
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#e50914';
+  ctx.fillRect(0, 0, size, size);
+  ctx.fillStyle = 'white';
+  ctx.font = `bold ${size/2}px Arial`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('YT', size/2, size/2);
+});
+</script>
+<p>Right-click each canvas and save as icon16.png, icon48.png, icon128.png</p>
+</body>
+</html>

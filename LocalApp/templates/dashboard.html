@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - YouTube Analytics{% endblock %}
+
+{% block content %}
+<div class="app-layout">
+    <div class="sidebar">
+        <div class="sidebar-header">YouTube Analytics</div>
+        <nav class="sidebar-nav">
+            <a href="{{ url_for('dashboard') }}" class="active">🏠 Dashboard</a>
+            <a href="{{ url_for('search') }}">🔍 Search</a>
+            <a href="{{ url_for('settings') }}">⚙️ Settings</a>
+            {% if user.is_admin %}
+            <a href="{{ url_for('admin_dashboard') }}">👑 Admin</a>
+            {% endif %}
+        </nav>
+        <div class="sidebar-footer">
+            <div class="user-profile">
+                {% if user.profile_image_url %}
+                <img src="{{ user.profile_image_url }}" alt="Profile" class="user-avatar">
+                {% else %}
+                <div class="user-avatar"></div>
+                {% endif %}
+                <div class="user-info">
+                    <div class="user-name">{{ user.email or user.first_name or 'User' }}</div>
+                    <div class="user-status">{{ user.subscription_status }}</div>
+                </div>
+            </div>
+            <a href="{{ url_for('replit_auth.logout') }}" style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.5rem; display: block;">Logout</a>
+        </div>
+    </div>
+
+    <div class="main-area">
+        <div class="top-bar">
+            <div class="page-title">Dashboard</div>
+        </div>
+
+        <div class="content-area">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Recent Searches</div>
+                    <div class="stat-value">{{ recent_searches|length }}</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Subscription</div>
+                    <div class="stat-value" style="font-size: 1.5rem;">{{ user.subscription_status|title }}</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">API Key</div>
+                    <div class="stat-value" style="font-size: 2rem;">{% if user.youtube_api_key %}✓{% else %}✗{% endif %}</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Welcome back!</h2>
+                <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">Start searching for YouTube videos to get insights and analytics.</p>
+                {% if not user.youtube_api_key %}
+                <div class="alert alert-error">
+                    Please configure your YouTube API key in <a href="{{ url_for('settings') }}" style="color: var(--danger); text-decoration: underline;">Settings</a> to start searching.
+                </div>
+                {% else %}
+                <a href="{{ url_for('search') }}" class="btn btn-primary">Start Searching</a>
+                {% endif %}
+            </div>
+
+            {% if recent_searches %}
+            <div class="card">
+                <h2>Recent Searches</h2>
+                <div style="color: var(--text-secondary);">
+                    {% for search in recent_searches %}
+                    <div style="padding: 0.8rem 0; border-bottom: 1px solid rgba(255,255,255,0.05);">
+                        <strong>{{ search.query }}</strong> - {{ search.results_count }} results
+                        <span style="color: var(--text-muted); margin-left: 1rem;">{{ search.created_at.strftime('%Y-%m-%d %H:%M') }}</span>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="chat-widget">
+        <div class="chat-header">🤖 AI Assistant</div>
+        <div class="chat-messages" id="chatMessages">
+            <div class="message ai">Hi! I'm your AI assistant. How can I help you today?</div>
+        </div>
+        <div class="chat-input-container">
+            <input type="text" class="chat-input" id="chatInput" placeholder="Ask me anything...">
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const chatInput = document.getElementById('chatInput');
+const chatMessages = document.getElementById('chatMessages');
+
+chatInput.addEventListener('keypress', async (e) => {
+    if (e.key === 'Enter' && chatInput.value.trim()) {
+        const message = chatInput.value.trim();
+        chatMessages.innerHTML += `<div class="message user">${message}</div>`;
+        chatInput.value = '';
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+        
+        const response = await fetch('/api/ai-chat', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({message})
+        });
+        const data = await response.json();
+        chatMessages.innerHTML += `<div class="message ai">${data.response}</div>`;
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+});
+</script>
+{% endblock %}

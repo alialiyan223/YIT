@@ -1,0 +1,174 @@
+import pandas, json, requests, os, time
+
+class YOUTUBE_OBJ(object):
+
+    def __init__(self, api_key):
+        self.api_key = api_key
+
+    def obj_test(self):
+        return 'Youtube is working.'
+
+    def channel_stats(self, df: pandas.DataFrame):
+        channels = df['Channel_ID'].drop_duplicates()
+        for channel_id in channels:
+            url = f"https://www.googleapis.com/youtube/v3/channels?part=snippet,contentDetails,statistics,brandingSettings&id={channel_id}&key={self.api_key}"
+            try:
+                response = requests.get(url, timeout=8)
+                if response.status_code == 200:
+                    data = response.json()
+                    if data['items']:
+                        channel_data = data['items'][0]
+                        subscriber_count = channel_data['statistics']['subscriberCount']
+                        total_view_count = channel_data['statistics'].get('viewCount', 'N/A')
+                        video_count = channel_data['statistics']['videoCount']
+                        created = channel_data['snippet']['publishedAt']
+                        try:
+                            country = channel_data['snippet']['country']
+                        except:
+                            country = 'Not available'
+                        try:
+                            username = channel_data['snippet']['customUrl']
+                        except:
+                            username = 'No custom url'
+                        channel_description = channel_data['snippet']['description']
+                        df.loc[df['Channel_ID'] == channel_id, [
+                            'Channel_Username', 'Subscribers', 'Total_views', 'Total_videos',
+                            'Country', 'Biography', 'Created_At'
+                        ]] = [username, subscriber_count, total_view_count, video_count, country, channel_description, created]
+            except Exception as e:
+                print(f"[Channel Stats] Error for {channel_id}: {e}")
+        try:
+            os.remove('temp_files/extraction_csv.csv')
+        except:
+            pass
+        df.to_csv('temp_files/extraction_csv.csv', sep=';', mode='w', index=False)
+        return df
+
+    def youtube_items(self, df, data, query):
+        try:
+            for item in data['items']:
+                if item['id']['kind'] == 'youtube#channel':
+                    continue
+                video_title = item['snippet']['title']
+                try:
+                    video_id = item['id']['videoId']
+                except:
+                    continue
+                channel_id = item['snippet']['channelId']
+                creator = item['snippet']['channelTitle']
+                video_stats_url = f"https://www.googleapis.com/youtube/v3/videos?part=statistics&id={video_id}&key={self.api_key}"
+                try:
+                    video_stats_response = requests.get(video_stats_url, timeout=5)
+                    if video_stats_response.status_code == 200:
+                        video_stats_data = video_stats_response.json()
+                        if video_stats_data['items']:
+                            stats = video_stats_data['items'][0]['statistics']
+                            view_count = stats.get('viewCount', 'N/A')
+                            like_count = stats.get('likeCount', 'N/A')
+                            comment_count = stats.get('commentCount', 'N/A')
+                        else:
+                            view_count = like_count = comment_count = 'Stats unavailable'
+                    else:
+                        view_count = like_count = comment_count = 'API error'
+                except:
+                    view_count = like_count = comment_count = 'API error'
+
+                iframe = f'<iframe width="560" height="315" src="https://www.youtube.com/embed/{video_id}" frameborder="0" allowfullscreen></iframe>'
+                df.loc[len(df)] = [
+                    query, video_title,
+                    f'https://i.ytimg.com/vi/{video_id}/default.jpg',
+                    f'https://www.youtube.com/watch?v={video_id}',
+                    channel_id, None, creator,
+                    view_count, like_count, comment_count,
+                    None, None, None, None, None, None, None, None, iframe
+                ]
+            return df
+        except Exception as e:
+            print(f"[youtube_items] Error: {e}")
+            return df
+
+    def youtube_search(self, query, expected_results=10, filter_comments=None, filter_likes=None, filter_views=None):
+        expected_results = min(int(expected_results), 50)
+        df = pandas.DataFrame(columns=[
+            'Keyword', 'Video', 'Thumbnail', 'Video_Link', 'Channel_ID', 'Channel_Username', 'Creator',
+            'Views', 'Likes', 'Comments', 'Subscribers', 'Total_views', 'Total_videos',
+            'Country', 'Engagement', 'Engagement_Rate', 'Biography', 'Created_At', 'Video_id'
+        ])
+
+        search_url = f"https://www.googleapis.com/youtube/v3/search?part=snippet&maxResults={expected_results}&type=video&q={query}&key={self.api_key}"
+        try:
+            response = requests.get(search_url, timeout=10)
+            response.raise_for_status()
+            data = response.json()
+        except Exception as e:
+            print(f"[Search API] Failed: {e}")
+            return df
+
+        def parse_count(val):
+            s = str(val).strip().lower()
+            if not s or s in ['n/a', 'nan', 'stats unavailable', 'api error', 'statistics disabled by video owner.']:
+                return -1
+            s = s.replace(',', '').replace(' ', '')
+            if 'k' in s:
+                try: return int(float(s.replace('k', '')) * 1000)
+                except: return -1
+            if 'm' in s:
+                try: return int(float(s.replace('m', '')) * 1_000_000)
+                except: return -1
+            try:
+                return int(s)
+            except:
+                return -1
+
+        for item in data.get('items', []):
+            try:
+                if item['id']['kind'] != 'youtube#video':
+                    continue
+                video_title = item['snippet']['title']
+                video_id = item['id']['videoId']
+                channel_id = item['snippet']['channelId']
+                creator = item['snippet']['channelTitle']
+
+                # Delay to avoid rate limiting
+                time.sleep(0.2)
+
+                stats_url = f"https://www.googleapis.com/youtube/v3/videos?part=statistics&id={video_id}&key={self.api_key}"
+                try:
+                    stats_resp = requests.get(stats_url, timeout=5)
+                    if stats_resp.status_code == 200:
+                        stats = stats_resp.json().get('items', [{}])[0].get('statistics', {})
+                        views = stats.get('viewCount', 'N/A')
+                        likes = stats.get('likeCount', 'N/A')
+                        comments = stats.get('commentCount', 'N/A')
+                    else:
+                        views = likes = comments = 'API error'
+                except:
+                    views = likes = comments = 'API error'
+
+                iframe = f'<iframe width="560" height="315" src="https://www.youtube.com/embed/{video_id}" frameborder="0" allowfullscreen></iframe>'
+                df.loc[len(df)] = [
+                    query, video_title,
+                    f'https://i.ytimg.com/vi/{video_id}/default.jpg',
+                    f'https://www.youtube.com/watch?v={video_id}',
+                    channel_id, None, creator,
+                    views, likes, comments,
+                    None, None, None, None, None, None, None, None, iframe
+                ]
+
+            except Exception as e:
+                print(f"[Video Processing] Skipped: {e}")
+                continue
+
+        # ✅ Apply filters — now WORKING
+        if filter_comments is not None and str(filter_comments).isdigit():
+            threshold = int(filter_comments)
+            df = df[df['Comments'].apply(lambda x: parse_count(x) > threshold)]
+        elif filter_likes is not None and str(filter_likes).isdigit():
+            threshold = int(filter_likes)
+            df = df[df['Likes'].apply(lambda x: parse_count(x) > threshold)]
+        elif filter_views is not None and str(filter_views).isdigit():
+            threshold = int(filter_views)
+            df = df[df['Views'].apply(lambda x: parse_count(x) > threshold)]
+
+        print(f'[INFO] Found {len(df)} videos. Fetching channel stats...')
+        return self.channel_stats(df)

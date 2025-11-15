@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+
+{% block title %}Results - YT Insights Pro{% endblock %}
+
+{% block content %}
+<div class="app-layout">
+    <div class="sidebar">
+        <div class="sidebar-header">YT Insights Pro</div>
+        <nav class="sidebar-nav">
+            <a href="{{ url_for('dashboard') }}">🏠 Dashboard</a>
+            <a href="{{ url_for('search') }}" class="active">🔍 Search</a>
+            <a href="{{ url_for('settings') }}">⚙️ Settings</a>
+        </nav>
+        <div class="sidebar-footer">
+            <a href="{{ url_for('replit_auth.logout') }}" style="color: var(--text-muted); text-decoration: none;">Logout</a>
+        </div>
+    </div>
+
+    <div class="main-area">
+        <div class="top-bar">
+            <div class="page-title">Results for "{{ query }}"</div>
+            <div class="export-section">
+                <button onclick="exportToCSV()" class="btn btn-secondary">📥 Export CSV</button>
+                <a href="{{ url_for('search') }}" class="btn btn-primary">🔍 New Search</a>
+            </div>
+        </div>
+
+        <div class="content-area">
+            {% if insights %}
+            <div class="insights-card">
+                <h3>🤖 AI-Powered Insights</h3>
+                <ul class="insights-list">
+                    {% for insight in insights %}
+                    <li>{{ insight }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endif %}
+
+            <p style="color: var(--text-secondary); margin-bottom: 2rem; font-size: 1.1rem;">
+                Found <strong style="color: var(--accent-red);">{{ total }}</strong> high-quality leads
+            </p>
+
+            <div class="video-grid">
+                {% for video in results %}
+                <div class="video-card">
+                    <img src="{{ video.thumbnail }}" alt="{{ video.title }}" class="video-thumbnail" loading="lazy">
+                    <div class="video-info">
+                        <div class="video-title">{{ video.title }}</div>
+                        <div class="video-channel">{{ video.channel_title }}</div>
+                        
+                        <div class="channel-stats-grid" style="margin-bottom: 1rem;">
+                            <div class="channel-stat">
+                                <div class="channel-stat-value">{{ video.views|format_number }}</div>
+                                <div class="channel-stat-label">Views</div>
+                            </div>
+                            <div class="channel-stat">
+                                <div class="channel-stat-value">{{ video.likes|format_number }}</div>
+                                <div class="channel-stat-label">Likes</div>
+                            </div>
+                            <div class="channel-stat">
+                                <div class="channel-stat-value">{{ video.comments|format_number }}</div>
+                                <div class="channel-stat-label">Comments</div>
+                            </div>
+                            <div class="channel-stat">
+                                <div class="channel-stat-value">{{ video.subscribers|format_number }}</div>
+                                <div class="channel-stat-label">Subscribers</div>
+                            </div>
+                        </div>
+
+                        <div style="background: rgba(229, 9, 20, 0.1); padding: 0.6rem; border-radius: 4px; text-align: center; margin-bottom: 1rem;">
+                            <span style="color: var(--accent-red); font-weight: 700; font-size: 0.9rem;">
+                                📈 Engagement Rate: {{ video.engagement_rate }}%
+                            </span>
+                        </div>
+                        
+                        <a href="{{ video.video_url }}" target="_blank" class="btn btn-primary" style="width: 100%;">▶️ Watch Video</a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            {% if not results %}
+            <div class="card" style="text-align: center; padding: 3rem;">
+                <h3 style="color: var(--text-muted); margin-bottom: 1rem;">No results found</h3>
+                <p style="color: var(--text-secondary);">Try adjusting your filters or search query</p>
+                <a href="{{ url_for('search') }}" class="btn btn-primary" style="margin-top: 1.5rem;">Try Another Search</a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const videos = {{ results|tojson }};
+
+async function exportToCSV() {
+    try {
+        const response = await fetch('/api/export-csv', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({videos})
+        });
+        
+        if (response.ok) {
+            const blob = await response.blob();
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'youtube_leads_{{ query }}.csv';
+            document.body.appendChild(a);
+            a.click();
+            window.URL.revokeObjectURL(url);
+            document.body.removeChild(a);
+        } else {
+            alert('Export failed. Please try again.');
+        }
+    } catch (error) {
+        console.error('Export error:', error);
+        alert('Export failed. Please try again.');
+    }
+}
+</script>
+{% endblock %}

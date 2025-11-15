@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YT Insights Pro</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 YT Insights Pro</h1>
+            <p class="subtitle">Extract leads from YouTube</p>
+        </div>
+
+        <div class="status" id="status">
+            <p>Navigate to YouTube search results to extract lead data</p>
+        </div>
+
+        <div class="actions">
+            <button id="extractBtn" class="btn btn-primary">
+                🎯 Extract Leads from Current Page
+            </button>
+            <button id="downloadBtn" class="btn btn-secondary" style="display: none;">
+                📥 Download CSV
+            </button>
+        </div>
+
+        <div id="results" class="results" style="display: none;">
+            <h3>Extracted Data</h3>
+            <div id="videoCount" class="stat-card">
+                <div class="stat-value">0</div>
+                <div class="stat-label">Videos Found</div>
+            </div>
+            <div id="videoList"></div>
+        </div>
+
+        <div class="footer">
+            <p>💡 Tip: Navigate to YouTube search results first</p>
+        </div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>
